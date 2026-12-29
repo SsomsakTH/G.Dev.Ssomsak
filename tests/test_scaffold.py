@@ -1,11 +1,15 @@
+import importlib.util
 import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.validate_skills import validate
-
 
 ROOT = Path(__file__).resolve().parents[1]
+VALIDATOR_PATH = ROOT / "scripts" / "validate-skills.py"
+SPEC = importlib.util.spec_from_file_location("validate_skills", VALIDATOR_PATH)
+VALIDATOR = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(VALIDATOR)
+validate = VALIDATOR.validate
 
 
 class ScaffoldTests(unittest.TestCase):
